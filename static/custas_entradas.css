@@ -1,0 +1,90 @@
+/* custas_entradas.css */
+.container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #fffaf6;
+  border: 1px solid #e0d4c8;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.container h2, .container h3 {
+  color: #4E2A1E;
+  margin-bottom: 20px;
+}
+
+form label {
+  display: block;
+  margin-top: 10px;
+  color: #4E2A1E;
+  font-weight: bold;
+}
+
+form input, form select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+form button {
+  margin-top: 15px;
+  background-color: #4E2A1E;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+form button:hover {
+  background-color: #3d2118;
+}
+
+#registros ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+#registros li {
+  padding: 8px;
+  background-color: #f7f1ec;
+  border: 1px solid #ddd;
+  margin-bottom: 5px;
+  border-radius: 6px;
+  color: #4E2A1E;
+}
+.botao-voltar-topo {
+  display: inline-block;
+  margin-bottom: 20px;
+  background-color: #4E2A1E;
+  color: #E8DCCF;
+  padding: 8px 20px;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: background-color 0.3s ease;
+}
+
+.botao-voltar-topo:hover {
+  background-color: #5e3427;
+}
+.botao-voltar-topo {
+  background-color: #4E2A1E;
+  color: #E8DCCF;
+  padding: 8px 20px;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: background-color 0.3s ease;
+}
+
+.botao-voltar-topo:hover {
+  background-color: #5e3427;
+}

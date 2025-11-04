@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - DM CONCEPTT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Bem-vindo(a) à DM CONCEPTT</h2>
+        <form method="POST">
+            <input type="password" name="senha" placeholder="Digite a senha" required>
+            {% if erro %}
+                <p class="erro">{{ erro }}</p>
+            {% endif %}
+            <button type="submit">Entrar</button>
+        </form>
+    </div>
+</body>
+</html>

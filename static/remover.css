@@ -1,0 +1,146 @@
+/* remover.css - DM CONCEPTT Theme */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fffaf6; /* Bege claro */
+  margin: 0;
+  padding: 0;
+}
+
+/* Container principal */
+.container {
+  max-width: 500px;
+  margin: 60px auto;
+  background-color: #fffaf6;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e7dcd3;
+}
+
+/* Botão voltar */
+.topo-voltar {
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.botao-voltar-topo {
+  display: inline-block;
+  background-color: #4E2A1E;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.botao-voltar-topo:hover {
+  background-color: #6f3e2f;
+}
+
+/* Título */
+h2 {
+  text-align: center;
+  color: #4E2A1E;
+  margin-bottom: 20px;
+}
+
+/* Labels */
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+  color: #4E2A1E;
+}
+
+/* Inputs e selects */
+select,
+input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #bba89f;
+  border-radius: 8px;
+  box-sizing: border-box;
+  background-color: #fff;
+  transition: border-color 0.3s;
+}
+
+select:focus,
+input[type="number"]:focus {
+  border-color: #A9746E;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(169, 116, 110, 0.2);
+}
+
+/* Estilo de erro */
+select:invalid,
+input[type="number"].erro {
+  border-color: #e74c3c;
+  background-color: #fff0f0;
+}
+
+/* Informações do produto */
+#info_produto {
+  margin-top: 20px;
+}
+
+#info_produto p {
+  margin: 8px 0;
+  color: #4E2A1E;
+  font-weight: bold;
+}
+
+/* Botão Remover */
+#btn-remover {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  background-color: #4E2A1E;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+#btn-remover:hover {
+  background-color: #6f3e2f;
+  transform: scale(1.03);
+}
+
+#btn-remover:disabled {
+  background-color: #bba89f;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Mensagens de sucesso ou erro */
+#mensagem-container .mensagem {
+  text-align: center;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+#mensagem-container .mensagem.sucesso {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+#mensagem-container .mensagem.erro {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* Remove sublinhado de links */
+a {
+  text-decoration: none;
+}

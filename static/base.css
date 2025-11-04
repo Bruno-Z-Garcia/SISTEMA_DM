@@ -1,0 +1,69 @@
+/* Estilo geral da página */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #fffaf6; /* fundo claro elegante */
+}
+
+/* Header com logo e ícone do Instagram */
+.header {
+    background-color: #4E2A1E;  /* marrom escuro */
+    color: #E8DCCF;             /* bege claro */
+    padding: 16px 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 100px;
+}
+
+/* Texto à esquerda no header (se for usado) */
+.logo-text, .header span {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #E8DCCF;
+}
+
+/* Ícone do Instagram à direita */
+.instagram-link {
+    position: absolute;
+    top: 50%;
+    right: 30px;
+    transform: translateY(-50%);
+    color: #E8DCCF;
+    font-size: 28px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.instagram-link:hover {
+    color: #C13584; /* rosa vibrante estilo Instagram */
+}
+
+/* Botão de sair (power) à esquerda */
+
+    .botao-sair-topo {
+        position: fixed;
+        top: 45px;  /* AQUI você controla a altura */
+        left: 25px;
+        background-color: transparent;
+        color: #c0392b;
+        font-size: 20px;
+        text-decoration: none;
+        z-index: 1000;
+    }
+
+    .botao-sair-topo:hover {
+        color: #a93226;
+        cursor: pointer;
+    }
+
+
+
+/* Conteúdo principal */
+.content {
+    padding: 40px 20px;
+    text-align: center;
+    color: #4E2A1E;
+}

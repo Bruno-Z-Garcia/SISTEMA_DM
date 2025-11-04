@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='custas_entradas.css') }}">
+
+<div class="container">
+  <div style="text-align: left; margin-bottom: 20px;">
+    <a href="{{ url_for('home') }}" class="botao-voltar-topo">⬅ Voltar</a>
+  </div>
+
+  <h2>Custas e Entradas</h2>
+
+  <form id="form-custas-entradas">
+    <label for="data">Data:</label>
+    <input type="date" id="data" name="data" required>
+
+    <label for="tipo">Tipo:</label>
+    <select id="tipo" name="tipo">
+      <option value="entrada">Entrada</option>
+      <option value="custas">Custas</option>
+    </select>
+
+    <label for="descricao">Descrição:</label>
+    <input type="text" id="descricao" name="descricao" required>
+
+    <label for="valor">Valor (R$):</label>
+    <input type="text" id="valor" name="valor" placeholder="R$ 0,00" required>
+
+    <button type="submit">Adicionar</button>
+  </form>
+</div>
+
+<script src="{{ url_for('static', filename='custas_entradas.js') }}"></script>
+{% endblock %}

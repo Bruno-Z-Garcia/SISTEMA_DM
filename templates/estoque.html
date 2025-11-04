@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='estoque.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="topo-voltar">
+    <a href="{{ url_for('home') }}" class="botao-voltar-topo">← Voltar</a>
+  </div>
+
+  <h2>Visualização do Estoque</h2>
+
+  <div class="resumo-totais">
+    <p><strong>Quantidade Total:</strong> {{ total_geral_qtd }}</p>
+    <p><strong>Quantidade Roupas:</strong> {{ qtd_roupa }}</p>
+    <p><strong>Quantidade Acessórios:</strong> {{ qtd_acessorio }}</p>
+    <p><strong>Valor Total Venda:</strong> R$ {{ '{:,.2f}'.format(total_geral_valor).replace(',', 'X').replace('.', ',').replace('X', '.') }}</p>
+    <p><strong>Valor Roupas Venda:</strong> R$ {{ '{:,.2f}'.format(total_roupa).replace(',', 'X').replace('.', ',').replace('X', '.') }}</p>
+    <p><strong>Valor Acessórios Venda:</strong> R$ {{ '{:,.2f}'.format(total_acessorio).replace(',', 'X').replace('.', ',').replace('X', '.') }}</p>
+  </div>
+
+  <div class="filtros">
+    <button onclick="filtrar('TODOS')" class="ativo">Todos</button>
+    <button onclick="filtrar('ROUPA')">Roupas</button>
+    <button onclick="filtrar('ACESSORIO')">Acessórios</button>
+  </div>
+
+  <div class="filtros-ordenacao">
+    <button onclick="ordenarTabela(1, 'asc')">A-Z</button>
+    <button onclick="ordenarTabela(3, 'desc')">Maior Quantidade</button>
+    <button onclick="ordenarTabela(3, 'asc')">Menor Quantidade</button>
+    <button onclick="ordenarTabela(4, 'desc')">Maior V. Compra</button>
+    <button onclick="ordenarTabela(4, 'asc')">Menor V. Compra</button>
+    <button onclick="ordenarTabela(5, 'desc')">Maior V. Venda</button>
+    <button onclick="ordenarTabela(5, 'asc')">Menor V. Venda</button>
+    <button onclick="ordenarTabela(6, 'desc')">Maior Total Compra</button>
+    <button onclick="ordenarTabela(6, 'asc')">Menor Total Compra</button>
+    <button onclick="ordenarTabela(7, 'desc')">Maior Total Venda</button>
+    <button onclick="ordenarTabela(7, 'asc')">Menor Total Venda</button>
+  </div>
+
+  <!-- 🔽 Botão de Exportar -->
+  <div style="text-align: right; margin: 10px 0;">
+    <button onclick="exportarParaExcel()" class="botao-exportar">📤 Exportar para Excel</button>
+  </div>
+
+  <table id="tabela-completa">
+    <thead>
+      <tr>
+        <th>Tipo</th>
+        <th>Produto</th>
+        <th>Tamanho</th>
+        <th>Quantidade</th>
+        <th>Valor Unit. Compra</th>
+        <th>Valor Unit. Venda</th>
+        <th>Total Compra</th>
+        <th>Total Venda</th>
+      </tr>
+    </thead>
+    <tbody id="tabela-estoque">
+      {% for p in produtos %}
+      <tr data-tipo="{{ p[1] }}">
+        <td>{{ p[1] }}</td>
+        <td>{{ p[2] }}</td>
+        <td>{{ p[3] }}</td>
+        <td>{{ p[4] }}</td>
+        <td>R$ {{ '{:,.2f}'.format(p[5]).replace(',', 'X').replace('.', ',').replace('X', '.') }}</td>
+        <td>R$ {{ '{:,.2f}'.format(p[6]).replace(',', 'X').replace('.', ',').replace('X', '.') }}</td>
+        <td>R$ {{ '{:,.2f}'.format(p[4] * p[5]).replace(',', 'X').replace('.', ',').replace('X', '.') }}</td>
+        <td>R$ {{ '{:,.2f}'.format(p[4] * p[6]).replace(',', 'X').replace('.', ',').replace('X', '.') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- XLSX Script -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<script>
+  function filtrar(tipo) {
+    const linhas = document.querySelectorAll('#tabela-estoque tr');
+    linhas.forEach(linha => {
+      linha.style.display = (tipo === 'TODOS' || linha.dataset.tipo === tipo) ? '' : 'none';
+    });
+
+    document.querySelectorAll('.filtros button').forEach(btn => btn.classList.remove('ativo'));
+    const btnAtivo = [...document.querySelectorAll('.filtros button')].find(b => b.textContent.toUpperCase().includes(tipo));
+    if (btnAtivo) btnAtivo.classList.add('ativo');
+  }
+
+  function ordenarTabela(colIndex, ordem) {
+    const tbody = document.getElementById('tabela-estoque');
+    const linhas = Array.from(tbody.querySelectorAll('tr'));
+
+    linhas.sort((a, b) => {
+      let valA = a.children[colIndex].textContent.replace('R$', '').replace(/\./g, '').replace(',', '.').trim();
+      let valB = b.children[colIndex].textContent.replace('R$', '').replace(/\./g, '').replace(',', '.').trim();
+
+      const numA = isNaN(valA) ? valA.toUpperCase() : parseFloat(valA);
+      const numB = isNaN(valB) ? valB.toUpperCase() : parseFloat(valB);
+
+      if (numA < numB) return ordem === 'asc' ? -1 : 1;
+      if (numA > numB) return ordem === 'asc' ? 1 : -1;
+      return 0;
+    });
+
+    linhas.forEach(l => tbody.appendChild(l));
+  }
+
+  function exportarParaExcel() {
+    const linhasVisiveis = Array.from(document.querySelectorAll('#tabela-estoque tr')).filter(row => row.style.display !== 'none');
+    const novaTabela = document.createElement('table');
+    const thead = document.querySelector('#tabela-completa thead').cloneNode(true);
+    const tbody = document.createElement('tbody');
+
+    linhasVisiveis.forEach(linha => {
+      tbody.appendChild(linha.cloneNode(true));
+    });
+
+    novaTabela.appendChild(thead);
+    novaTabela.appendChild(tbody);
+
+    const wb = XLSX.utils.table_to_book(novaTabela, { sheet: "Estoque Filtrado" });
+    XLSX.writeFile(wb, "estoque_filtrado.xlsx");
+  }
+</script>
+{% endblock %}

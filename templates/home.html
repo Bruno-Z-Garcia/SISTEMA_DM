@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+
+<h2 class="home-title"></h2>
+
+<a href="/inserir" class="menu-btn">➕ Colocar Estoque</a>
+<a href="/remover" class="menu-btn">➖ Remover Estoque</a>
+<a href="/estoque" class="menu-btn">📦 Visualização do Estoque</a>
+<a href="/vendas" class="menu-btn">🛒 Vendas</a>
+<a href="/estoque_vendas" class="menu-btn">📊 Controle de Vendas</a>
+<a href="/financeiro" class="menu-btn">💰 Controle de cálculo</a>
+<a href="/custas_entradas" class="menu-btn">📥 Custas e Entradas</a> <!-- ✅ NOVO BOTÃO -->
+{% endblock %}

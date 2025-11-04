@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='inserir.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="topo-voltar">
+        <a href="{{ url_for('home') }}" class="botao-voltar-topo">← Voltar</a>
+    </div>
+
+    <h2>Adicionar Produto ao Estoque</h2>
+
+    <form id="formulario">
+        <label for="tipo">Tipo:</label>
+        <select name="tipo" id="tipo" required>
+            <option value="">-- Selecione --</option>
+            <option value="ROUPA">ROUPA</option>
+            <option value="ACESSORIO">ACESSÓRIO</option>
+        </select>
+
+        <label for="nome">Nome do Produto:</label> <!-- AQUI ESTAVA 'produto' -->
+        <input type="text" name="nome" id="nome" required>
+
+        <label for="quantidade">Quantidade:</label>
+        <input type="number" name="quantidade" id="quantidade" min="1" required>
+
+        <label for="tamanho">Tamanho:</label>
+        <select name="tamanho" id="tamanho" required>
+            <option value="">-- Selecione --</option>
+            <option value="PP">PP</option>
+            <option value="P">P</option>
+            <option value="M">M</option>
+            <option value="G">G</option>
+            <option value="GG">GG</option>
+            <option value="XG">XG</option>
+            <option value="T.U">T.U</option>
+        </select>
+
+        <label for="valor_compra">Valor de Compra:</label>
+        <input type="text" name="valor_compra" id="valor_compra" required oninput="formatarMoeda(this)">
+
+        <label for="valor_venda">Valor de Venda:</label>
+        <input type="text" name="valor_venda" id="valor_venda" required oninput="formatarMoeda(this)">
+
+        <button type="submit" id="btn-adicionar">
+            <span class="icone">➕</span> Adicionar
+        </button>
+    </form>
+
+    <div id="mensagem-container"></div>
+</div>
+
+<script>
+    function formatarMoeda(campo) {
+        let valor = campo.value.replace(/\D/g, '');
+        valor = (valor / 100).toFixed(2) + '';
+        valor = valor.replace('.', ',');
+        valor = valor.replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
+        campo.value = 'R$ ' + valor;
+    }
+
+    document.getElementById("formulario").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const form = e.target;
+        const dados = new FormData(form);
+        const btn = document.getElementById("btn-adicionar");
+        btn.disabled = true;
+
+        fetch("/inserir", {
+            method: "POST",
+            body: dados,
+        })
+        .then(res => res.json())
+        .then(res => {
+            if (res.status === "success") {
+                btn.classList.add("sucesso-botao");
+                btn.innerHTML = "✔️ Produto Adicionado!";
+                form.reset();
+            } else {
+                btn.classList.add("erro-botao");
+                btn.innerHTML = "❌ " + res.mensagem;
+            }
+        })
+        .catch(() => {
+            btn.classList.add("erro-botao");
+            btn.innerHTML = "❌ Erro ao adicionar";
+        })
+        .finally(() => {
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.classList.remove("sucesso-botao", "erro-botao");
+                btn.innerHTML = '<span class="icone">➕</span> Adicionar';
+            }, 3000);
+        });
+    });
+</script>
+{% endblock %}

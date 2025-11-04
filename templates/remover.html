@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='remover.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="topo-voltar">
+    <a href="{{ url_for('home') }}" class="botao-voltar-topo">← Voltar</a>
+  </div>
+
+  <h2>Remover Produto do Estoque</h2>
+
+  <div id="mensagem-container"></div>
+
+  <form id="form-remover">
+    <label for="tipo">Tipo:</label>
+    <select name="tipo" id="tipo" required onchange="atualizarProdutos()">
+      <option value="">-- Selecione --</option>
+      <option value="ROUPA">ROUPA</option>
+      <option value="ACESSORIO">ACESSÓRIO</option>
+    </select>
+
+    <label for="produto">Produto:</label>
+    <select name="produto" id="produto" required onchange="atualizarTamanhos()">
+      <option value="">-- Selecione o Tipo Primeiro --</option>
+    </select>
+
+    <label for="tamanho">Tamanho:</label>
+    <select name="tamanho" id="tamanho" required onchange="carregarDadosProduto()">
+      <option value="">-- Selecione o Produto Primeiro --</option>
+    </select>
+
+    <p>Quantidade em estoque: <span id="estoque_atual">-</span></p>
+    <p>Valor unitário: R$ <span id="valor_unitario">-</span></p>
+
+    <label for="quantidade">Quantidade a remover:</label>
+    <input type="number" name="quantidade" id="quantidade" min="1" required oninput="calcularResumo()" disabled>
+
+    <p>Valor total: R$ <span id="valor_total">0,00</span></p>
+    <p>Quantidade restante: <span id="quantidade_restante">-</span></p>
+
+    <button type="submit" id="btn-remover" disabled>Remover</button>
+  </form>
+</div>
+
+<script>
+  let roupas = {{ roupas | tojson }};
+  let acessorios = {{ acessorios | tojson }};
+  let produtos = [];
+  let estoqueAtual = 0;
+  let precoUnitario = 0;
+
+  function atualizarProdutos() {
+    const tipo = document.getElementById('tipo').value;
+    produtos = tipo === 'ROUPA' ? roupas : tipo === 'ACESSORIO' ? acessorios : [];
+
+    const selProduto = document.getElementById('produto');
+    selProduto.innerHTML = '<option value="">-- Selecione --</option>';
+
+    const nomes = [...new Set(produtos.map(p => p[2]))];
+    nomes.forEach(nome => {
+      const opt = document.createElement('option');
+      opt.value = nome;
+      opt.textContent = nome;
+      selProduto.appendChild(opt);
+    });
+
+    document.getElementById('tamanho').innerHTML = '<option value="">-- Selecione o Produto Primeiro --</option>';
+    resetDadosProduto();
+  }
+
+  function atualizarTamanhos() {
+    const nome = document.getElementById('produto').value;
+    const tamanhos = [...new Set(produtos.filter(p => p[2] === nome).map(p => p[3]))];
+
+    const selTamanho = document.getElementById('tamanho');
+    selTamanho.innerHTML = '<option value="">-- Selecione --</option>';
+    tamanhos.forEach(tam => {
+      const opt = document.createElement('option');
+      opt.value = tam;
+      opt.textContent = tam;
+      selTamanho.appendChild(opt);
+    });
+
+    resetDadosProduto();
+  }
+
+  function carregarDadosProduto() {
+    const nome = document.getElementById('produto').value;
+    const tamanho = document.getElementById('tamanho').value;
+    const item = produtos.find(p => p[2] === nome && p[3] === tamanho);
+
+    if (item) {
+      estoqueAtual = item[4];
+      precoUnitario = item[6];
+      document.getElementById('estoque_atual').textContent = estoqueAtual;
+      document.getElementById('valor_unitario').textContent = precoUnitario.toFixed(2).replace('.', ',');
+      document.getElementById('quantidade').disabled = false;
+      document.getElementById('btn-remover').disabled = false;
+      calcularResumo();
+    }
+  }
+
+  function calcularResumo() {
+    let qtd = parseInt(document.getElementById('quantidade').value) || 0;
+    if (qtd > estoqueAtual) {
+      qtd = estoqueAtual;
+      document.getElementById('quantidade').value = qtd;
+    }
+
+    const total = qtd * precoUnitario;
+    const restante = estoqueAtual - qtd;
+
+    document.getElementById('valor_total').textContent = total.toFixed(2).replace('.', ',');
+    document.getElementById('quantidade_restante').textContent = restante;
+  }
+
+  function resetDadosProduto() {
+    estoqueAtual = 0;
+    precoUnitario = 0;
+    document.getElementById('estoque_atual').textContent = '-';
+    document.getElementById('valor_unitario').textContent = '-';
+    document.getElementById('quantidade').value = '';
+    document.getElementById('quantidade').disabled = true;
+    document.getElementById('valor_total').textContent = '0,00';
+    document.getElementById('quantidade_restante').textContent = '-';
+    document.getElementById('btn-remover').disabled = true;
+  }
+
+  document.getElementById('form-remover').addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const tipo = document.getElementById('tipo').value;
+    const nome = document.getElementById('produto').value;
+    const tamanho = document.getElementById('tamanho').value;
+    const quantidade = parseInt(document.getElementById('quantidade').value);
+
+    const btn = document.getElementById('btn-remover');
+    btn.disabled = true;
+
+    const resposta = await fetch('/remover', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tipo, nome, tamanho, quantidade })
+    });
+
+    const resultado = await resposta.json();
+    mostrarMensagem(resultado.msg, resultado.tipo);
+
+    if (resultado.tipo === 'sucesso') {
+      const dados = await fetch('/dados_produtos');
+      const atualizados = await dados.json();
+      roupas = atualizados.filter(p => p[1] === 'ROUPA' && p[4] > 0);
+      acessorios = atualizados.filter(p => p[1] === 'ACESSORIO' && p[4] > 0);
+      document.getElementById('form-remover').reset();
+      atualizarProdutos();
+    }
+  });
+
+  function mostrarMensagem(msg, tipo) {
+    const container = document.getElementById('mensagem-container');
+    container.innerHTML = `<div class="mensagem ${tipo}">${msg}</div>`;
+    setTimeout(() => container.innerHTML = '', 3000);
+  }
+</script>
+{% endblock %}

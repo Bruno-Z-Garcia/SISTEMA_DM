@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='vendas.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container-vendas">
+  <div class="topo-botoes">
+    <a href="{{ url_for('home') }}" class="botao-voltar-topo">← Voltar</a>
+    <a href="#" onclick="mostrarCarrinho()" class="botao-ir-carrinho">🛒 Carrinho</a>
+  </div>
+
+  <!-- Formulário de venda -->
+  <div id="formulario-container">
+    <h2>Realizar Venda</h2>
+    <div class="formulario">
+      <label for="tipo">Tipo:</label>
+      <select id="tipo" onchange="carregarProdutos()">
+        <option value="">-- Selecione --</option>
+        <option value="ROUPA">ROUPA</option>
+        <option value="ACESSORIO">ACESSORIO</option>
+      </select>
+
+      <label for="produto">Produto:</label>
+      <select id="produto" onchange="carregarTamanhos()">
+        <option value="">-- Selecione --</option>
+      </select>
+
+      <label for="tamanho">Tamanho:</label>
+      <select id="tamanho" onchange="atualizarValor()">
+        <option value="">-- Selecione --</option>
+      </select>
+
+      <p><strong>Quantidade em estoque:</strong> <span id="estoque-disponivel">-</span></p>
+      <p><strong>Preço unitário:</strong> R$ <span id="preco-unitario">-</span></p>
+
+      <label for="quantidade">Quantidade:</label>
+      <input type="number" id="quantidade" value="1" min="1">
+
+      <label for="desconto">Desconto (%):</label>
+      <input type="number" id="desconto" value="0" min="0" max="100">
+
+      <p id="valor-com-desconto">Valor com desconto: R$ 0,00</p>
+
+      <button id="adicionar-carrinho" onclick="adicionarAoCarrinho()">Adicionar ao Carrinho</button>
+    </div>
+  </div>
+
+  <!-- Carrinho -->
+  <div id="carrinho" style="display: none;">
+    <h3>Itens no Carrinho</h3>
+    <ul id="lista-carrinho"></ul>
+
+    <div id="resumo-carrinho">
+      <p><strong>Total de Itens:</strong> <span id="total-itens">0</span></p>
+      <p><strong>Valor Total:</strong> R$ <span id="total-preco">0,00</span></p>
+
+      <!-- Desconto total -->
+      <div id="desconto-total-container">
+        <label for="desconto-total">Desconto total (%):</label>
+        <input type="number" id="desconto-total" value="0" min="0" max="100" onchange="aplicarDescontoTotalVisual()">
+      </div>
+      <p id="valor-com-desconto-total">Valor com desconto: R$ 0,00</p>
+
+      <label for="forma-pagamento-1"><strong>Forma de Pagamento:</strong></label>
+      <select id="forma-pagamento-1" class="forma-pagamento">
+        <option value="">-- Selecione --</option>
+        <option value="DINHEIRO">DINHEIRO</option>
+        <option value="PIX">PIX</option>
+        <option value="CARTAO_CREDITO">CARTÃO DE CRÉDITO</option>
+        <option value="CARTAO_DEBITO">CARTÃO DE DÉBITO</option>
+        <option value="CADERNO CLIENTE">CADERNO CLIENTE</option>
+        <option value="CADERNO FUNCIONARIO">CADERNO FUNCIONÁRIO</option>
+      </select>
+      <input type="text" id="valor-pagamento-1" placeholder="Valor R$" oninput="formatarMoeda(this)">
+
+      <div id="segunda-forma-container" style="display: none;">
+        <label for="forma-pagamento-2"><strong>Segunda Forma de Pagamento:</strong></label>
+        <select id="forma-pagamento-2" class="forma-pagamento">
+          <option value="">-- Selecione --</option>
+          <option value="DINHEIRO">DINHEIRO</option>
+          <option value="PIX">PIX</option>
+          <option value="CARTAO_CREDITO">CARTÃO DE CRÉDITO</option>
+          <option value="CARTAO_DEBITO">CARTÃO DE DÉBITO</option>
+          <option value="CADERNO CLIENTE">CADERNO CLIENTE</option>
+          <option value="CADERNO FUNCIONARIO">CADERNO FUNCIONÁRIO</option>
+        </select>
+        <input type="text" id="valor-pagamento-2" placeholder="Valor R$" readonly>
+        <button onclick="removerSegundaForma()">Remover Segunda Forma</button>
+      </div>
+
+      <!-- Campo nome do caderno -->
+      <div id="campo-caderno" style="display: none; margin-top: 15px;">
+        <label for="nome-caderno">Nome (Caderno):</label>
+        <input type="text" id="nome-caderno" placeholder="Digite o nome da pessoa" style="width: 100%; padding: 8px; margin-top: 5px; border-radius: 6px; border: 1px solid #ccc;">
+      </div>
+
+      <button id="adicionar-forma" onclick="adicionarSegundaForma()">Adicionar Outra Forma de Pagamento</button>
+
+      <div class="botoes-carrinho">
+        <button onclick="voltarParaFormulario(true)">➕ Adicionar Mais Itens</button>
+        <button onclick="finalizarCompra()">✅ Finalizar Compra</button>
+        <a href="{{ url_for('home') }}" class="botao-voltar-topo">← Voltar para Início</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dados do estoque injetados via Flask -->
+<script>
+  const dadosEstoque = {{ dados | tojson | safe }};
+  console.log("dadosEstoque carregado:", dadosEstoque);
+
+  // Lógica para exibir campo do caderno dinamicamente
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".forma-pagamento").forEach(input => {
+      input.addEventListener("change", function () {
+        const valor = input.value;
+        const campo = document.getElementById("campo-caderno");
+        if (valor === "CADERNO CLIENTE" || valor === "CADERNO FUNCIONARIO") {
+          campo.style.display = "block";
+        } else {
+          campo.style.display = "none";
+          document.getElementById("nome-caderno").value = "";
+        }
+      });
+    });
+  });
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendas.js') }}"></script>
+{% endblock %}

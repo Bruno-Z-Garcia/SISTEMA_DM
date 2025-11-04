@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='financeiro.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container-financeiro">
+  <div class="topo">
+    <a href="{{ url_for('home') }}" class="botao-voltar">← Voltar</a>
+    <h2 class="titulo-centralizado">Relatório Financeiro</h2>
+    <div></div>
+  </div>
+
+  <div class="filtro-data">
+    <label><input type="radio" name="modo" value="data" checked onchange="alternarFiltro()"> Por Data</label>
+    <label><input type="radio" name="modo" value="periodo" onchange="alternarFiltro()"> Por Período</label>
+
+    <div id="filtro-unico" style="margin-top: 10px;">
+      <input type="date" id="data">
+      <button onclick="buscarFinanceiro()">Buscar</button>
+    </div>
+
+    <div id="filtro-periodo" style="display: none; margin-top: 10px;">
+      <label for="data-inicio">De:</label>
+      <input type="date" id="data-inicio">
+      <label for="data-fim">Até:</label>
+      <input type="date" id="data-fim">
+      <button onclick="buscarFinanceiroPeriodo()">Buscar Período</button>
+    </div>
+  </div>
+
+  <div class="resultado">
+    <h3 id="valor-total">Valor Final: R$ 0,00</h3>
+    <div id="valor-vendas" class="valor-extra"></div>
+    <div id="valor-entradas" class="valor-extra"></div>
+    <div id="valor-custas" class="valor-extra"></div>
+
+    <div class="entradas">
+      <label>Custas: <input type="text" id="custas" inputmode="decimal"></label>
+      <label>Frete: <input type="text" id="frete" inputmode="decimal"></label>
+      <label>Impostos: <input type="text" id="impostos" inputmode="decimal"></label>
+      <button onclick="calcularDivisao()">Calcular Divisão</button>
+    </div>
+
+    <div class="divisao" id="divisao"></div>
+    <button class="botao-limpar" onclick="limparTudo()">Limpar Tudo</button>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='financeiro.js') }}"></script>
+{% endblock %}

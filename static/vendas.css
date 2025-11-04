@@ -1,0 +1,376 @@
+/* vendas.css */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fffaf6;
+  margin: 0;
+  padding: 0;
+  color: #4E2A1E;
+}
+
+/* Container centralizado com fundo branco e sombra */
+.container-vendas {
+  max-width: 900px;
+  margin: 60px auto;
+  background-color: #fffaf6;
+  padding: 30px 50px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e7dcd3;
+}
+
+
+/* Botões do topo */
+.topo-botoes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.botao-voltar-topo,
+.botao-ir-carrinho,
+.botao-voltar-formulario {
+  background-color: #4E2A1E;
+  color: #E8DCCF;
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+  display: inline-block;
+  margin: 10px 0;
+}
+
+.botao-voltar-topo:hover,
+.botao-ir-carrinho:hover,
+.botao-voltar-formulario:hover {
+  background-color: #6f3e2f;
+  color: white;
+}
+
+/* Título */
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #4E2A1E;
+}
+
+/* Formulário de venda */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 400px;
+}
+
+.formulario label {
+  font-weight: bold;
+  align-self: flex-start;
+  margin-top: 10px;
+  margin-bottom: 5px;
+  color: #4E2A1E;
+}
+
+.formulario select,
+.formulario input[type="number"] {
+  padding: 10px;
+  width: 100%;
+  border: 1px solid #bba89f;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: #fff;
+}
+
+.formulario button {
+  background-color: #4E2A1E;
+  color: #fff;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+
+.formulario button:hover {
+  background-color: #6f3e2f;
+}
+
+/* Preço e desconto */
+#preco-fixo,
+#valor-com-desconto {
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* Opções pós-carrinho */
+#opcoes-pos-carrinho {
+  text-align: center;
+  margin-top: 30px;
+}
+
+#opcoes-pos-carrinho button {
+  margin: 10px;
+  padding: 10px 20px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#opcoes-pos-carrinho button:first-child {
+  background-color: #4E2A1E;
+  color: white;
+}
+
+#opcoes-pos-carrinho button:first-child:hover {
+  background-color: #6f3e2f;
+}
+
+#opcoes-pos-carrinho button:last-child {
+  background-color: #6c757d;
+  color: white;
+}
+
+#opcoes-pos-carrinho button:last-child:hover {
+  background-color: #495057;
+}
+
+/* Carrinho */
+#carrinho {
+  margin: 0 auto;
+  background-color: #fdf8f5;
+  padding: 15px;
+  border-radius: 6px;
+  text-align: left;
+  width: 100%;
+  max-width: 600px;
+  display: none;
+}
+
+#carrinho h3 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+#lista-carrinho {
+  list-style: none;
+  padding-left: 0;
+}
+
+#lista-carrinho li {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px;
+  background-color: #fff;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+}
+
+#lista-carrinho li .texto-item {
+  flex: 1;
+  min-width: 250px;
+}
+
+#lista-carrinho li .controle-carrinho {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#lista-carrinho li button {
+  background-color: #4E2A1E;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+  height: 32px;
+  min-width: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+}
+
+#lista-carrinho li button:hover {
+  background-color: #c82333;
+}
+
+#lista-carrinho li .controle-carrinho .ajuste {
+  background-color: #4E2A1E;
+}
+
+#lista-carrinho li .controle-carrinho .ajuste:hover {
+  background-color: #6f3e2f;
+}
+
+#resumo-carrinho {
+  margin-top: 20px;
+  font-weight: bold;
+  font-size: 15px;
+  text-align: center;
+}
+
+#forma-pagamento-container {
+  margin-top: 20px;
+  text-align: center;
+}
+
+#forma-pagamento-container label {
+  font-weight: bold;
+  margin-bottom: 5px;
+  display: block;
+}
+
+#forma-pagamento-1,
+#forma-pagamento-2,
+#valor-pagamento-1,
+#valor-pagamento-2 {
+  padding: 8px;
+  font-size: 14px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  width: 100%;
+  max-width: 300px;
+  margin: 10px auto;
+  display: block;
+}
+
+#botao-finalizar {
+  display: block;
+  margin: 20px auto 0 auto;
+  padding: 10px 20px;
+  background-color: #28a745;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#botao-finalizar:hover {
+  background-color: #218838;
+}
+
+.botoes-carrinho {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.botoes-carrinho button,
+.botoes-carrinho a {
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  color: white;
+}
+
+.botoes-carrinho button:nth-child(1) {
+  background-color: #4E2A1E;
+}
+
+.botoes-carrinho button:nth-child(1):hover {
+  background-color: #6f3e2f;
+}
+
+.botoes-carrinho button:nth-child(2) {
+  background-color: #198754;
+}
+
+.botoes-carrinho button:nth-child(2):hover {
+  background-color: #157347;
+}
+
+.botoes-carrinho a {
+  background-color: #6c757d;
+}
+
+.botoes-carrinho a:hover {
+  background-color: #495057;
+}
+
+#lista-carrinho li .aviso-desconto {
+  font-size: 13px;
+  font-weight: bold;
+  color: #d9534f;
+  margin-left: 8px;
+}
+/* Desconto Total no Carrinho */
+#desconto-total-container {
+  text-align: center;
+  margin-top: 20px;
+}
+
+#desconto-total-container label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+  color: #4E2A1E;
+}
+
+#desconto-total {
+  padding: 8px;
+  width: 80px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #bba89f;
+  background-color: #fff;
+  margin-bottom: 10px;
+}
+
+#desconto-total-container button {
+  background-color: #4E2A1E;
+  color: #fff;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#desconto-total-container button:hover {
+  background-color: #6f3e2f;
+}
+#valor-com-desconto-total {
+  font-weight: bold;
+  color: #4E2A1E;
+  font-size: 16px;
+  margin-top: 8px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+#campo-caderno {
+  margin-top: 10px;
+}
+
+#campo-caderno label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}

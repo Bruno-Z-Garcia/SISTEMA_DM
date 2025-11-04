@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='estoque_vendas.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container-estoque-vendas">
+  <div class="topo">
+    <a href="{{ url_for('home') }}" class="botao-voltar">← Voltar</a>
+    <h2 class="titulo-centralizado">Tabela de Vendas</h2>
+    <div></div>
+  </div>
+
+  <!-- Filtro de data -->
+  <div class="filtro-data">
+    <label><input type="radio" name="modo" value="data" checked onchange="alternarFiltro()"> Filtrar por Data</label>
+    <label><input type="radio" name="modo" value="periodo" onchange="alternarFiltro()"> Filtrar por Período</label>
+
+    <div id="filtro-unico" style="margin-top: 10px;">
+      <input type="date" id="data" name="data">
+      <button onclick="buscarVendas()">Buscar</button>
+    </div>
+
+    <div id="filtro-periodo" style="display: none; margin-top: 10px;">
+      <label for="data-inicio">De:</label>
+      <input type="date" id="data-inicio">
+      <label for="data-fim">Até:</label>
+      <input type="date" id="data-fim">
+      <button onclick="buscarVendasPeriodo()">Buscar Período</button>
+    </div>
+  </div>
+
+  <div id="resultado">
+    <div id="total-geral">
+      <h3 id="total-dia">Total Geral do Dia: R$ 0,00</h3>
+      <h4 id="lucro-dia">Lucro do Dia: R$ 0,00</h4>
+    </div>
+
+    <div id="desconto-total-info" style="text-align:center; color:red; margin:10px 0;"></div>
+
+    <div style="text-align: right; margin-bottom: 15px;">
+      <button onclick="exportarVendasExcel()" class="botao-exportar">📤 Exportar Vendas para Excel</button>
+    </div>
+
+    <!-- Vendas Realizadas -->
+    <h3>Vendas Realizadas</h3>
+    <div id="compras-lista"></div>
+
+    <!-- Pendências -->
+    <h3 style="margin-top: 40px;">⚠️ Pendências do Caderno</h3>
+    <table id="tabela-vendas" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Itens</th>
+          <th>Total</th>
+          <th>Pagamento</th>
+          <th>Lucro</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <table id="pendencias-lista" style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Nome</th>
+          <th>Tipo</th>
+          <th>Valor</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-pendencias"></tbody>
+    </table>
+
+    <div id="total-pendencias" style="margin-top: 10px;"></div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Biblioteca XLSX para exportação -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="{{ url_for('static', filename='estoque_vendas.js') }}"></script>
+{% endblock %}
